@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout DeltaPorts repository (depth 2)
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 2  # OR "2" -> To retrieve the preceding commit.
       - name: Get changed files
@@ -25,7 +25,7 @@ jobs:
         run: |
           cat changed-files.txt
       - name: Upload changed files
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: changed-files
           path: changed-files.txt
@@ -51,19 +51,19 @@ jobs:
         run: /root/bin/setup_chroot.sh $GITHUB_WORKSPACE
       - name: Checkout DeltaPorts repository
         if: ${{ steps.parsing.outputs.dport  != 'NOPORT' }}
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           path: DeltaPorts
       - name: Checkout DPorts repository
         if: ${{ steps.parsing.outputs.dport  != 'NOPORT' }}
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           repository: DragonFlyBSD/DPorts
           path: DPorts
           ref: staged
       - name: Checkout freebsd-ports repository
         if: ${{ steps.parsing.outputs.dport  != 'NOPORT' }}
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           ref: 2024Q1
           repository: freebsd/freebsd-ports
